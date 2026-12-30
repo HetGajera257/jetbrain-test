@@ -14,6 +14,17 @@ export function openDb(path = ':memory:') {
       total_cents INTEGER NOT NULL,
       status TEXT NOT NULL DEFAULT 'paid'
     );
+    CREATE TABLE IF NOT EXISTS credentials (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id),
+      password_hash TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'customer',
+      reset_token TEXT
+    );
+    CREATE TABLE IF NOT EXISTS products (
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      stock INTEGER NOT NULL
+    );
   `);
   return db;
 }
